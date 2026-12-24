@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VNJPINDEX オープンデータ | ベトナム製造業・輸出サプライヤー統計（2026年Q4・CC BY 4.0）</title>
+  <meta name="description" content="日本企業・在越日系企業の調達検討向けに、ベトナム製造業・輸出サプライヤー3,187社（16業種・12省18工業団地・12認証区分）のマクロ集計CSVをCC BY 4.0で公開。個人情報なし。運営：TQC株式会社。">
+  <link rel="canonical" href="https://vnjpindex.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VNJPINDEX オープンデータ（2026年Q4・CC BY 4.0）">
+  <meta property="og:description" content="ベトナム製造業・輸出サプライヤー3,187社の業種別・地域別・認証別マクロ集計データ（CSV/JSON）。">
+  <meta property="og:url" content="https://vnjpindex.github.io/">
+  <meta property="og:image" content="https://vnjpindex.com/brand/og-vnjp-ja.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "VNJPINDEX ベトナム製造業・輸出サプライヤー 業種・地域・認証オープンデータ（2026年Q4集計）", "description": "ベトナム全国の製造業・輸出サプライヤーに関する業種（16分野）・地域（12省・18主要工業団地）・認証（Web掲載・自己申告12区分）のマクロ集計オープンデータ。個人情報および個別企業連絡先は含みません。", "url": "https://vnjpindex.github.io/", "sameAs": ["https://github.com/vnjpindex/vnjpindex.github.io", "https://vnjpindex.com/ja"], "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-24", "version": "2026-Q4", "inLanguage": ["ja", "vi"], "keywords": ["ベトナム 製造業", "ベトナム サプライヤー", "日越B2B", "工業団地", "CNC切削加工", "射出成形", "オープンデータ", "Vietnam Manufacturing Suppliers"], "creator": {"@type": "Organization", "@id": "https://vnjpindex.com/#organization", "name": "VNJPINDEX", "url": "https://vnjpindex.com/ja", "parentOrganization": {"@type": "Organization", "name": "TQC株式会社", "url": "https://tqc-jp.com", "taxID": "4013301048678"}}, "publisher": {"@type": "Organization", "name": "VNJPINDEX（TQC株式会社）", "url": "https://vnjpindex.com/ja"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://vnjpindex.github.io/data/industries-16-summary-2026q4.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://vnjpindex.github.io/data/provinces-12-summary-2026q4.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://vnjpindex.github.io/data/certifications-12-summary-2026q4.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://vnjpindex.github.io/metadata.json"}]}</script>
+  <style>
+    :root {
+      --navy: #003366;
+      --navy-dark: #002244;
+      --crimson: #C82032;
+      --ink: #1A1A1A;
+      --ink-sub: #4D4D4D;
+      --ink-muted: #666666;
+      --line: #D8DEE6;
+      --surface: #F4F6F8;
+      --surface-tint: #EDF2F7;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: #F8FAFC;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: 'Noto Sans Mono', monospace; font-variant-numeric: tabular-nums; }
+    .num {
+      text-align: right;
+      white-space: nowrap;
+      font-family: 'Noto Sans Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .muted { color: var(--ink-muted); }
+    .sub { display: block; font-size: 11px; color: var(--ink-muted); font-weight: 400; margin-top: 2px; }
+    .parks { font-size: 12px; color: var(--ink-sub); }
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      border-top: 4px solid var(--navy);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .head-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-title { font-size: 18px; font-weight: 700; color: var(--navy); letter-spacing: 0.02em; }
+    .brand-sub { font-size: 11px; color: var(--ink-muted); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 32px 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border: 1px solid #C4D4E4;
+      background: var(--surface-tint);
+      color: var(--navy);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--ink-sub);
+      max-width: 820px;
+      font-size: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 11px; color: var(--ink-muted); display: block; }
+    .kpi-val {
+      font-family: 'Noto Sans Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+      display: block;
+    }
+    .kpi-note { font-size: 11px; color: var(--ink-sub); }
+    main { padding: 28px 0 44px; }
+    section {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--ink);
+      padding-left: 10px;
+      border-left: 3px solid var(--navy);
+    }
+    .sec-note { margin: 0 0 14px; font-size: 13px; color: var(--ink-sub); }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      color: var(--ink-sub);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+      border-top: 1px solid var(--line);
+    }
+    tr:hover td { background: #FAFBFD; }
+    .tag-declared {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #4D4D4D;
+      background: #F4F6F8;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .dl-card {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dl-btn {
+      display: inline-block;
+      padding: 7px 12px;
+      border: 1px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .dl-btn:hover { background: var(--surface-tint); text-decoration: none; }
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .link-box h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--navy);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 5px;
+    }
+    .link-box ul { margin: 0; padding-left: 18px; font-size: 13px; }
+    .link-box li { margin-bottom: 5px; }
+    .cite-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--navy);
+      border-radius: 4px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .footnote {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .foot-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+    .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap head-inner">
+      <a class="brand" href="https://vnjpindex.com" target="_blank" rel="noopener">
+        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="0" y="0" width="64" height="64" rx="8" fill="#003366"/>
+          <rect x="11" y="16" width="24" height="7" fill="#FFFFFF"/>
+          <rect x="11" y="28.5" width="42" height="7" fill="#FFFFFF"/>
+          <rect x="11" y="41" width="32" height="7" fill="#FFFFFF"/>
+          <rect x="41" y="12" width="12" height="12" fill="#C82032"/>
+        </svg>
+        <div>
+          <div class="brand-title">VNJPINDEX Open Data</div>
+          <div class="brand-sub">ベトナム製造業・輸出サプライヤー 公開統計（CC BY 4.0）</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="主要リンク">
+        <a href="https://vnjpindex.com/ja" target="_blank" rel="noopener">VNJPINDEX 本体（日本語）</a>
+        <a href="https://vnjpindex.com/ja/suppliers" target="_blank" rel="noopener">サプライヤー検索</a>
+        <a href="https://vnjpindex.com/ja/guides" target="_blank" rel="noopener">調達実務ガイド</a>
+        <a href="https://github.com/vnjpindex/vnjpindex.github.io" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="badge">Open Data · CC BY 4.0 · 集計日：2026-12-24（2026-Q4）</div>
+      <h1>ベトナム製造業・輸出サプライヤー 業種・地域・認証オープンデータ</h1>
+      <p class="lead">
+        日本企業・在越日系企業の海外調達および現地調達検討に活用できる、マクロ集計データセットです。
+        個別企業の連絡先や個人情報は一切含まず、業種（16分野）・主要省（12省・18工業団地）・
+        国際認証区分（Web掲載・自己申告12種）ごとの公開件数のみを CSV（UTF-8 BOM）および JSON で公開しています。
+        出典元データベース：<a href="https://vnjpindex.com/ja" target="_blank" rel="noopener"><strong>VNJPINDEX（ベトナム企業・工場データベース）</strong></a>
+        ／ 運営法人：<a href="https://tqc-jp.com" target="_blank" rel="noopener">TQC株式会社</a>（東京・法人番号 <span class="mono">4013301048678</span>）。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-label">日本語版 表示対象サプライヤー</span>
+          <span class="kpi-val">3,187 社</span>
+          <span class="kpi-note">公開総数 3,196 社（DB収録 3,439 社）</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">インデックス基準達成（JA）</span>
+          <span class="kpi-val">835 社</span>
+          <span class="kpi-note">日本語QA 85点以上・情報充実度40点以上</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">業種・加工分類ハブ</span>
+          <span class="kpi-val">16 分野</span>
+          <span class="kpi-note">金属加工・樹脂金型・EMS・OEM・IT</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">対象エリア（主要省・KCN）</span>
+          <span class="kpi-val">12 省 / 18 団地</span>
+          <span class="kpi-note">北部・中部・南部の主要工業集積地</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">ベトナム税コード（MST）収録</span>
+          <span class="kpi-val">803 社</span>
+          <span class="kpi-note">公開企業のうち法人税コード登録済み</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="downloads">
+      <h2>データダウンロード（CC BY 4.0・UTF-8 BOM）</h2>
+      <p class="sec-note">
+        Excelでそのまま文字化けなく開ける UTF-8 BOM 付き CSV および JSON メタデータです。商用利用・レポート引用・研究利用が可能です（出典表記必須）。
+      </p>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div>
+            <div class="mono" style="font-weight:700;font-size:12px;">data/industries-16-summary-2026q4.csv</div>
+            <div style="font-size:12px;color:#4D4D4D;margin-top:4px;">16業種・加工工程別の掲載サプライヤー数・インデックス基準達成数（16行）</div>
+          </div>
+          <a class="dl-btn" href="data/industries-16-summary-2026q4.csv" download>CSVをダウンロード</a>
+        </div>
+        <div class="dl-card">
+          <div>
+            <div class="mono" style="font-weight:700;font-size:12px;">data/provinces-12-summary-2026q4.csv</div>
+            <div style="font-size:12px;color:#4D4D4D;margin-top:4px;">主要12省・18工業団地別の公開企業数・インデックス基準達成数（12行）</div>
+          </div>
+          <a class="dl-btn" href="data/provinces-12-summary-2026q4.csv" download>CSVをダウンロード</a>
+        </div>
+        <div class="dl-card">
+          <div>
+            <div class="mono" style="font-weight:700;font-size:12px;">data/certifications-12-summary-2026q4.csv</div>
+            <div style="font-size:12px;color:#4D4D4D;margin-top:4px;">12認証区分（Web掲載・自己申告）の公開企業数（12行）</div>
+          </div>
+          <a class="dl-btn" href="data/certifications-12-summary-2026q4.csv" download>CSVをダウンロード</a>
+        </div>
+        <div class="dl-card">
+          <div>
+            <div class="mono" style="font-weight:700;font-size:12px;">metadata.json</div>
+            <div style="font-size:12px;color:#4D4D4D;margin-top:4px;">集計日・ライセンス・データ方針・サマリー指標JSON</div>
+          </div>
+          <a class="dl-btn" href="metadata.json" target="_blank" rel="noopener">JSONを表示</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="industries">
+      <h2>1. 業種・加工工程ハブ別 サプライヤー分布（全16分野）</h2>
+      <p class="sec-note">
+        1社が複数の加工工程・業種に対応している場合があるため、各分野の件数合計は重複を含みます。各業種名から
+        <a href="https://vnjpindex.com/ja/suppliers" target="_blank" rel="noopener">VNJPINDEX サプライヤー検索</a>
+        の該当一覧へ直接移動できます。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>コード</th>
+              <th>大分類</th>
+              <th>業種・加工工程ハブ（VNJPINDEXリンク）</th>
+              <th style="text-align:right;">掲載数（JA）</th>
+              <th style="text-align:right;">基準達成（Index）</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td class="mono muted">CNC</td>
+            <td>金属加工・精密機械</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/cnc-machining" target="_blank" rel="noopener">CNC切削加工・精密部品</a><span class="sub">Gia công cắt gọt CNC chính xác</span></td>
+            <td class="num">632 社</td>
+            <td class="num">195 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">LATHE</td>
+            <td>金属加工・精密機械</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/cnc-turning" target="_blank" rel="noopener">CNC旋盤・シャフト量産加工</a><span class="sub">Gia công tiện CNC &amp; trục hàng loạt</span></td>
+            <td class="num">90 社</td>
+            <td class="num">48 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">SHEET</td>
+            <td>金属加工・精密機械</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/sheet-metal" target="_blank" rel="noopener">板金加工・レーザー溶接・筐体</a><span class="sub">Gia công kim loại tấm, Cắt Laser &amp; Hàn</span></td>
+            <td class="num">94 社</td>
+            <td class="num">43 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">PRESS</td>
+            <td>金属加工・精密機械</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/metal-stamping" target="_blank" rel="noopener">プレス加工・順送プレス</a><span class="sub">Dập kim loại &amp; Dập liên hoàn</span></td>
+            <td class="num">92 社</td>
+            <td class="num">24 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">CAST</td>
+            <td>金属加工・精密機械</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/die-casting" target="_blank" rel="noopener">ダイカスト・アルミ鋳造</a><span class="sub">Đúc áp lực nhôm &amp; Đúc kim loại</span></td>
+            <td class="num">37 社</td>
+            <td class="num">17 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">SURF</td>
+            <td>金属加工・精密機械</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/surface-treatment" target="_blank" rel="noopener">表面処理（アルマイト・メッキ・熱処理）</a><span class="sub">Xử lý bề mặt (Anode, Xi mạ &amp; Nhiệt luyện)</span></td>
+            <td class="num">149 社</td>
+            <td class="num">38 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">INJ</td>
+            <td>プラスチック・金型・ゴム</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/injection-molding" target="_blank" rel="noopener">プラスチック射出成形</a><span class="sub">Ép phun nhựa kỹ thuật</span></td>
+            <td class="num">439 社</td>
+            <td class="num">20 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">MOLD</td>
+            <td>プラスチック・金型・ゴム</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/mold-die" target="_blank" rel="noopener">金型設計・製作（樹脂・プレス）</a><span class="sub">Thiết kế &amp; Chế tạo khuôn mẫu</span></td>
+            <td class="num">213 社</td>
+            <td class="num">65 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">RUBBER</td>
+            <td>プラスチック・金型・ゴム</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/rubber-molding" target="_blank" rel="noopener">ゴム成形・パッキン・シリコーン</a><span class="sub">Ép cao su kỹ thuật, Gioăng phớt &amp; Silicone</span></td>
+            <td class="num">70 社</td>
+            <td class="num">4 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">EMS</td>
+            <td>電子EMS・ハーネス・梱包資材</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/pcb-ems" target="_blank" rel="noopener">基板実装（SMT・EMS）・電子組立</a><span class="sub">Lắp ráp bo mạch điện tử (SMT / EMS)</span></td>
+            <td class="num">219 社</td>
+            <td class="num">18 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">HARNESS</td>
+            <td>電子EMS・ハーネス・梱包資材</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/wire-harness" target="_blank" rel="noopener">ワイヤーハーネス・ケーブル組立</a><span class="sub">Gia công Bộ dây điện (Wire Harness)</span></td>
+            <td class="num">7 社</td>
+            <td class="num">1 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">PACK</td>
+            <td>電子EMS・ハーネス・梱包資材</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/industrial-packaging" target="_blank" rel="noopener">段ボール・輸出用梱包資材（ISPM15・ESD）</a><span class="sub">Bao bì công nghiệp, Carton &amp; Pallet xuất khẩu</span></td>
+            <td class="num">183 社</td>
+            <td class="num">16 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">FOOD</td>
+            <td>食品・アパレル・木製家具OEM</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/food-seafood-oem" target="_blank" rel="noopener">食品・水産加工・冷凍食品OEM</a><span class="sub">Chế biến Thực phẩm, Thủy sản &amp; Nông sản OEM</span></td>
+            <td class="num">346 社</td>
+            <td class="num">136 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">APPAREL</td>
+            <td>食品・アパレル・木製家具OEM</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/apparel-textile-oem" target="_blank" rel="noopener">アパレル縫製・繊維OEM（小ロット・CMT）</a><span class="sub">Dệt may &amp; Gia công May mặc OEM / FOB</span></td>
+            <td class="num">237 社</td>
+            <td class="num">89 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">WOOD</td>
+            <td>食品・アパレル・木製家具OEM</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/wood-furniture-oem" target="_blank" rel="noopener">木製家具・インテリア・什器OEM</a><span class="sub">Sản xuất Đồ gỗ, Nội thất &amp; Thủ công OEM</span></td>
+            <td class="num">383 社</td>
+            <td class="num">211 社</td>
+          </tr>
+          <tr>
+            <td class="mono muted">IT-B2B</td>
+            <td>ITオフショア・物流・B2B支援</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers/it-offshore-b2b" target="_blank" rel="noopener">オフショア開発・ITシステム・B2B支援</a><span class="sub">IT Offshore, Phát triển Phần mềm &amp; B2B Việt–Nhật</span></td>
+            <td class="num">835 社</td>
+            <td class="num">158 社</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="provinces">
+      <h2>2. 主要12省・18工業団地別 企業分布</h2>
+      <p class="sec-note">
+        ベトナム北部・中部・南部の主要工業省別の公開企業数です。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>地域</th>
+              <th>省・中央直轄市</th>
+              <th style="text-align:right;">公開企業数</th>
+              <th style="text-align:right;">基準達成（Index）</th>
+              <th>対象主要工業団地</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>ベトナム南部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=ho-chi-minh" target="_blank" rel="noopener">ホーチミン市</a><span class="sub">TP. Hồ Chí Minh</span></td>
+            <td class="num">1,278 社</td>
+            <td class="num">408 社</td>
+            <td class="parks">タントゥアン輸出加工区（TTZ）</td>
+          </tr>
+          <tr>
+            <td>ベトナム北部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=hanoi" target="_blank" rel="noopener">ハノイ市</a><span class="sub">Hà Nội</span></td>
+            <td class="num">493 社</td>
+            <td class="num">173 社</td>
+            <td class="parks">クアンミン工業団地 / タンロン工業団地（TLIP I）</td>
+          </tr>
+          <tr>
+            <td>ベトナム南部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=dong-nai" target="_blank" rel="noopener">ドンナイ省</a><span class="sub">Đồng Nai</span></td>
+            <td class="num">123 社</td>
+            <td class="num">27 社</td>
+            <td class="parks">アマタ・ビエンホア工業団地 / ロンドゥック工業団地</td>
+          </tr>
+          <tr>
+            <td>ベトナム南部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=binh-duong" target="_blank" rel="noopener">ビンズオン省</a><span class="sub">Bình Dương</span></td>
+            <td class="num">104 社</td>
+            <td class="num">11 社</td>
+            <td class="parks">VSIP 1ビンズオン工業団地 / VSIP 2ビンズオン工業団地 / ミーフック3工業団地</td>
+          </tr>
+          <tr>
+            <td>ベトナム北部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=bac-ninh" target="_blank" rel="noopener">バクニン省</a><span class="sub">Bắc Ninh</span></td>
+            <td class="num">63 社</td>
+            <td class="num">12 社</td>
+            <td class="parks">VSIPバクニン工業団地 / イエンフォン工業団地 / クエボー工業団地</td>
+          </tr>
+          <tr>
+            <td>ベトナム北部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=hai-phong" target="_blank" rel="noopener">ハイフォン市</a><span class="sub">Hải Phòng</span></td>
+            <td class="num">53 社</td>
+            <td class="num">7 社</td>
+            <td class="parks">DEEP Cハイフォン工業団地 / チャンドゥエ工業団地 / 野村ハイフォン工業団地</td>
+          </tr>
+          <tr>
+            <td>ベトナム中部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=da-nang" target="_blank" rel="noopener">ダナン市</a><span class="sub">Đà Nẵng</span></td>
+            <td class="num">48 社</td>
+            <td class="num">11 社</td>
+            <td class="parks">ホアカン工業団地</td>
+          </tr>
+          <tr>
+            <td>ベトナム北部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=hung-yen" target="_blank" rel="noopener">フンイエン省</a><span class="sub">Hưng Yên</span></td>
+            <td class="num">44 社</td>
+            <td class="num">13 社</td>
+            <td class="parks">第2タンロン工業団地（TLIP II）</td>
+          </tr>
+          <tr>
+            <td>ベトナム南部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=long-an" target="_blank" rel="noopener">ロンアン省</a><span class="sub">Long An</span></td>
+            <td class="num">40 社</td>
+            <td class="num">2 社</td>
+            <td class="parks">ロンハウ工業団地</td>
+          </tr>
+          <tr>
+            <td>ベトナム南部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=can-tho" target="_blank" rel="noopener">カントー市</a><span class="sub">Cần Thơ</span></td>
+            <td class="num">28 社</td>
+            <td class="num">14 社</td>
+            <td class="parks">—</td>
+          </tr>
+          <tr>
+            <td>ベトナム北部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=vinh-phuc" target="_blank" rel="noopener">ビンフック省</a><span class="sub">Vĩnh Phúc</span></td>
+            <td class="num">9 社</td>
+            <td class="num">4 社</td>
+            <td class="parks">バーティエン工業団地</td>
+          </tr>
+          <tr>
+            <td>ベトナム南部</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?region=ba-ria-vung-tau" target="_blank" rel="noopener">バリア・ブンタウ省</a><span class="sub">Bà Rịa - Vũng Tàu</span></td>
+            <td class="num">1 社</td>
+            <td class="num">0 社</td>
+            <td class="parks">—</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        注記：上記12省のほかに、地域分類を細分化していない公開企業（その他・未分類）が 912 社含まれます。合計：3,196 社。
+      </p>
+    </section>
+
+    <section id="certifications">
+      <h2>3. 国際認証・規格区分別 件数（Web掲載・自己申告）</h2>
+      <p class="sec-note">
+        公開企業 931 社から抽出された認証情報（延べ 1,513 件）の集計です。
+        下記件数は<strong>企業公式サイト掲載情報（Web掲載・自己申告）</strong>に基づき、VNJPINDEXによる証書原本照合前のデータを含みます。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>規格コード</th>
+              <th>認証・規格名</th>
+              <th style="text-align:right;">該当企業数</th>
+              <th>確認ステータス区分</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td class="mono">ISO9001</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=ISO9001" target="_blank" rel="noopener">ISO 9001（品質マネジメント）</a><span class="sub">ISO 9001 (Quản lý chất lượng)</span></td>
+            <td class="num">579 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">ISO14001</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=ISO14001" target="_blank" rel="noopener">ISO 14001（環境マネジメント）</a><span class="sub">ISO 14001 (Quản lý môi trường)</span></td>
+            <td class="num">189 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">FSC</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=FSC" target="_blank" rel="noopener">FSC認証（森林管理認証）</a><span class="sub">FSC (Chứng nhận nguồn gỗ bền vững)</span></td>
+            <td class="num">173 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">HACCP</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=HACCP" target="_blank" rel="noopener">HACCP（食品衛生管理）</a><span class="sub">HACCP (Kiểm soát vệ sinh thực phẩm)</span></td>
+            <td class="num">164 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">FSSC22000</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=FSSC22000" target="_blank" rel="noopener">FSSC 22000（食品安全国際規格）</a><span class="sub">FSSC 22000 (An toàn thực phẩm quốc tế)</span></td>
+            <td class="num">141 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">ISO22000</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=ISO22000" target="_blank" rel="noopener">ISO 22000（食品安全マネジメント）</a><span class="sub">ISO 22000 (An toàn thực phẩm)</span></td>
+            <td class="num">96 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">ROHS</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=ROHS" target="_blank" rel="noopener">RoHS指令対応（有害物質規制）</a><span class="sub">Tuân thủ RoHS (Điện tử xuất khẩu)</span></td>
+            <td class="num">55 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">IATF16949</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=IATF16949" target="_blank" rel="noopener">IATF 16949（自動車品質規格）</a><span class="sub">IATF 16949 (Chất lượng ngành ô tô)</span></td>
+            <td class="num">47 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">JIS</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=JIS" target="_blank" rel="noopener">JIS規格（日本産業規格）</a><span class="sub">Tiêu chuẩn công nghiệp Nhật (JIS)</span></td>
+            <td class="num">47 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">ISO13485</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=ISO13485" target="_blank" rel="noopener">ISO 13485（医療機器品質）</a><span class="sub">ISO 13485 (Thiết bị y tế)</span></td>
+            <td class="num">13 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">JAS</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=JAS" target="_blank" rel="noopener">JAS規格（日本農林規格）</a><span class="sub">Tiêu chuẩn nông lâm Nhật Bản (JAS)</span></td>
+            <td class="num">6 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          <tr>
+            <td class="mono">ISPM15</td>
+            <td><a href="https://vnjpindex.com/ja/suppliers?cert=ISPM15" target="_blank" rel="noopener">ISPM 15（輸出用木質梱包熱処理）</a><span class="sub">ISPM 15 (Khử trùng pallet/thùng gỗ)</span></td>
+            <td class="num">3 社</td>
+            <td><span class="tag-declared">Web掲載・自己申告（未照合）</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sources">
+      <h2>原典データベース・関連リソース（VNJPINDEX）</h2>
+      <p class="sec-note">
+        個別企業の会社概要（ベトナム税コードMST・保有設備・対応ロット・日本語対応状況）、A4会社概要PDF出力、無料見積依頼（Smart RFQ）は VNJPINDEX 本体で提供しています。
+      </p>
+      <div class="link-grid">
+        <div class="link-box">
+          <h3>データベース本体・検索ハブ</h3>
+          <ul>
+            <li><a href="https://vnjpindex.com" target="_blank" rel="noopener">VNJPINDEX トップ（vnjpindex.com）</a></li>
+            <li><a href="https://vnjpindex.com/ja" target="_blank" rel="noopener">日本語トップ・全16業種ハブ</a></li>
+            <li><a href="https://vnjpindex.com/ja/suppliers" target="_blank" rel="noopener">ベトナム工場・サプライヤー検索</a></li>
+            <li><a href="https://vnjpindex.com/ja/buyer" target="_blank" rel="noopener">日本企業バイヤー向け無料マッチング登録</a></li>
+            <li><a href="https://vnjpindex.com/ja/support" target="_blank" rel="noopener">取引安心サポート（オンライン工場視察・円建て決済）</a></li>
+            <li><a href="https://vnjpindex.com/ja/legal/company" target="_blank" rel="noopener">運営会社情報（TQC株式会社）</a></li>
+          </ul>
+        </div>
+        <div class="link-box">
+          <h3>主要調達実務ガイド（引用・社内共有可）</h3>
+          <ul>
+            <li><a href="https://vnjpindex.com/ja/guides" target="_blank" rel="noopener">ベトナム調達実務ガイド一覧（全14本）</a></li>
+            <li><a href="https://vnjpindex.com/ja/guides/vietnam-industrial-parks-supply-chain-map" target="_blank" rel="noopener">ベトナム主要工業団地・サプライチェーンマップ（2026年版）</a></li>
+            <li><a href="https://vnjpindex.com/ja/guides/vietnam-local-supplier-checklist" target="_blank" rel="noopener">ベトナムローカル工場選定・品質管理15項目チェックリスト</a></li>
+            <li><a href="https://vnjpindex.com/ja/guides/vjepa-cptpp-tariff-guide" target="_blank" rel="noopener">日越EPA（VJEPA）・CPTPP関税0%調達と原産地証明ガイド</a></li>
+            <li><a href="https://vnjpindex.com/ja/guides/vietnam-vs-china-manufacturing-cost" target="_blank" rel="noopener">ベトナム vs 中国 委託製造コスト比較</a></li>
+          </ul>
+        </div>
+        <div class="link-box">
+          <h3>ベトナム企業向けポータル・運営法人</h3>
+          <ul>
+            <li><a href="https://vnjpindex.com/vi" target="_blank" rel="noopener">Cổng Doanh nghiệp Việt Nam（Tiếng Việt）</a></li>
+            <li><a href="https://vnjpindex.com/vi/gioi-thieu" target="_blank" rel="noopener">Giới thiệu &amp; Bảng giá xác minh（Tiếng Việt）</a></li>
+            <li><a href="https://vnjpindex.com/ja/suppliers/cnc-machining" target="_blank" rel="noopener">ベトナム CNC切削加工・精密部品 工場一覧</a></li>
+            <li><a href="https://vnjpindex.com/ja/suppliers/injection-molding" target="_blank" rel="noopener">ベトナム プラスチック射出成形 工場一覧</a></li>
+            <li><a href="https://vnjpindex.com/ja/suppliers/pcb-ems" target="_blank" rel="noopener">ベトナム 基板実装（SMT・EMS）工場一覧</a></li>
+            <li><a href="https://tqc-jp.com/ja/vnjpindex" target="_blank" rel="noopener">TQC株式会社 — VNJPINDEX 事業紹介</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation">
+      <h2>引用表記例・ライセンス（CC BY 4.0）</h2>
+      <div class="cite-box">
+        <strong>日本語：</strong><br>
+        出典：VNJPINDEX「ベトナム製造業・輸出サプライヤー 業種・地域・認証オープンデータ（2026年Q4）」（<a href="https://vnjpindex.com/ja" target="_blank" rel="noopener">https://vnjpindex.com/ja</a>）／オープンデータ公開：<a href="https://vnjpindex.github.io/">https://vnjpindex.github.io/</a>（CC BY 4.0）
+        <br><br>
+        <strong>English:</strong><br>
+        Source: VNJPINDEX, &ldquo;Vietnam Manufacturing &amp; Export Suppliers Open Data (2026 Q4)&rdquo;, <a href="https://vnjpindex.com/ja" target="_blank" rel="noopener">https://vnjpindex.com/ja</a> (Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).
+      </div>
+      <p class="footnote">
+        本リポジトリは集計データのみを公開しており、企業の個人情報・非公開見積情報・バイヤー情報は一切含みません。最新データおよび個別企業情報の確認・修正申請は <a href="https://vnjpindex.com/ja" target="_blank" rel="noopener">VNJPINDEX</a> または <span class="mono">support@vnjpindex.com</span> までご連絡ください。
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <strong>VNJPINDEX Open Data</strong> — 運営：<a href="https://tqc-jp.com" target="_blank" rel="noopener">TQC株式会社</a>（東京都豊島区南池袋2-33-6 佐藤ビルディング3F・法人番号 <span class="mono">4013301048678</span>）
+      </div>
+      <div class="foot-links">
+        <a href="https://vnjpindex.com/ja" target="_blank" rel="noopener">vnjpindex.com/ja</a>
+        <a href="https://vnjpindex.com/vi" target="_blank" rel="noopener">vnjpindex.com/vi</a>
+        <a href="metadata.json">metadata.json</a>
+        <a href="sitemap.xml">sitemap.xml</a>
+        <a href="robots.txt">robots.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

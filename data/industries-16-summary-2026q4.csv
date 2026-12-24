@@ -1,0 +1,17 @@
+﻿sector_group_ja,sector_group_vi,code,slug,industry_ja,industry_vi,displayable_suppliers_ja,index_qualified_ja,vnjpindex_hub_url
+金属加工・精密機械,Cơ khí chính xác & Gia công kim loại,CNC,cnc-machining,CNC切削加工・精密部品,Gia công cắt gọt CNC chính xác,632,195,https://vnjpindex.com/ja/suppliers/cnc-machining
+金属加工・精密機械,Cơ khí chính xác & Gia công kim loại,LATHE,cnc-turning,CNC旋盤・シャフト量産加工,Gia công tiện CNC & trục hàng loạt,90,48,https://vnjpindex.com/ja/suppliers/cnc-turning
+金属加工・精密機械,Cơ khí chính xác & Gia công kim loại,SHEET,sheet-metal,板金加工・レーザー溶接・筐体,"Gia công kim loại tấm, Cắt Laser & Hàn",94,43,https://vnjpindex.com/ja/suppliers/sheet-metal
+金属加工・精密機械,Cơ khí chính xác & Gia công kim loại,PRESS,metal-stamping,プレス加工・順送プレス,Dập kim loại & Dập liên hoàn,92,24,https://vnjpindex.com/ja/suppliers/metal-stamping
+金属加工・精密機械,Cơ khí chính xác & Gia công kim loại,CAST,die-casting,ダイカスト・アルミ鋳造,Đúc áp lực nhôm & Đúc kim loại,37,17,https://vnjpindex.com/ja/suppliers/die-casting
+金属加工・精密機械,Cơ khí chính xác & Gia công kim loại,SURF,surface-treatment,表面処理（アルマイト・メッキ・熱処理）,"Xử lý bề mặt (Anode, Xi mạ & Nhiệt luyện)",149,38,https://vnjpindex.com/ja/suppliers/surface-treatment
+プラスチック・金型・ゴム,"Nhựa kỹ thuật, Khuôn mẫu & Cao su",INJ,injection-molding,プラスチック射出成形,Ép phun nhựa kỹ thuật,439,20,https://vnjpindex.com/ja/suppliers/injection-molding
+プラスチック・金型・ゴム,"Nhựa kỹ thuật, Khuôn mẫu & Cao su",MOLD,mold-die,金型設計・製作（樹脂・プレス）,Thiết kế & Chế tạo khuôn mẫu,213,65,https://vnjpindex.com/ja/suppliers/mold-die
+プラスチック・金型・ゴム,"Nhựa kỹ thuật, Khuôn mẫu & Cao su",RUBBER,rubber-molding,ゴム成形・パッキン・シリコーン,"Ép cao su kỹ thuật, Gioăng phớt & Silicone",70,4,https://vnjpindex.com/ja/suppliers/rubber-molding
+電子EMS・ハーネス・梱包資材,"Điện tử EMS, Dây dẫn & Bao bì công nghiệp",EMS,pcb-ems,基板実装（SMT・EMS）・電子組立,Lắp ráp bo mạch điện tử (SMT / EMS),219,18,https://vnjpindex.com/ja/suppliers/pcb-ems
+電子EMS・ハーネス・梱包資材,"Điện tử EMS, Dây dẫn & Bao bì công nghiệp",HARNESS,wire-harness,ワイヤーハーネス・ケーブル組立,Gia công Bộ dây điện (Wire Harness),7,1,https://vnjpindex.com/ja/suppliers/wire-harness
+電子EMS・ハーネス・梱包資材,"Điện tử EMS, Dây dẫn & Bao bì công nghiệp",PACK,industrial-packaging,段ボール・輸出用梱包資材（ISPM15・ESD）,"Bao bì công nghiệp, Carton & Pallet xuất khẩu",183,16,https://vnjpindex.com/ja/suppliers/industrial-packaging
+食品・アパレル・木製家具OEM,"Thực phẩm, May mặc & Đồ gỗ OEM xuất Nhật",FOOD,food-seafood-oem,食品・水産加工・冷凍食品OEM,"Chế biến Thực phẩm, Thủy sản & Nông sản OEM",346,136,https://vnjpindex.com/ja/suppliers/food-seafood-oem
+食品・アパレル・木製家具OEM,"Thực phẩm, May mặc & Đồ gỗ OEM xuất Nhật",APPAREL,apparel-textile-oem,アパレル縫製・繊維OEM（小ロット・CMT）,Dệt may & Gia công May mặc OEM / FOB,237,89,https://vnjpindex.com/ja/suppliers/apparel-textile-oem
+食品・アパレル・木製家具OEM,"Thực phẩm, May mặc & Đồ gỗ OEM xuất Nhật",WOOD,wood-furniture-oem,木製家具・インテリア・什器OEM,"Sản xuất Đồ gỗ, Nội thất & Thủ công OEM",383,211,https://vnjpindex.com/ja/suppliers/wood-furniture-oem
+ITオフショア・物流・B2B支援,"IT Offshore, Logistics & Dịch vụ B2B",IT-B2B,it-offshore-b2b,オフショア開発・ITシステム・B2B支援,"IT Offshore, Phát triển Phần mềm & B2B Việt–Nhật",835,158,https://vnjpindex.com/ja/suppliers/it-offshore-b2b
