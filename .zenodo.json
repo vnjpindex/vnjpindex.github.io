@@ -1,0 +1,36 @@
+{
+  "title": "VNJPINDEX Vietnam Manufacturing & Export Suppliers Open Data (2026 Q4)",
+  "upload_type": "dataset",
+  "version": "2026-Q4",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "TQC Co., Ltd.",
+      "affiliation": "VNJPINDEX (Tokyo, Japan)"
+    }
+  ],
+  "description": "<p>Aggregate open dataset (CC BY 4.0) summarizing Vietnam manufacturing, OEM/ODM, and B2B export suppliers indexed by <strong>VNJPINDEX</strong> (<a href=\"https://vnjpindex.com/ja\">https://vnjpindex.com/ja</a>), operated by TQC Co., Ltd. (Toshima-ku, Tokyo; Japan Corporate Number 4013301048678; Wikidata <a href=\"https://www.wikidata.org/wiki/Q143007768\">Q143007768</a>).</p><p>Snapshot date: 2026-12-24 (2026-Q4). Contains macro aggregates only (no personal data / PII):</p><ul><li>Total records: 3,439 | Published records: 3,196 | Displayable Japanese supplier profiles: 3,187</li><li>Index-qualified profiles: 835 (Japanese /ja/) and 844 (Vietnamese /vi/)</li><li>16 industry and manufacturing process hubs (<code>data/industries-16-summary-2026q4.csv</code>)</li><li>12 major provinces and 18 industrial parks (<code>data/provinces-12-summary-2026q4.csv</code>)</li><li>12 Web-declared certification categories across 931 unique companies / 1,513 links (<code>data/certifications-12-summary-2026q4.csv</code>)</li></ul><p>Scope note: Certification counts reflect publicly posted information on company websites (self-declared / unverified; Web掲載・自己申告・未照合). Live supplier directory and methodology: <a href=\"https://vnjpindex.com/ja\">https://vnjpindex.com/ja</a> | Interactive portal: <a href=\"https://vnjpindex.github.io/\">https://vnjpindex.github.io/</a>.</p>",
+  "keywords": [
+    "Vietnam manufacturing",
+    "Vietnam-Japan B2B",
+    "supply chain",
+    "open data",
+    "industrial parks",
+    "ISO certifications",
+    "ベトナム製造業",
+    "ベトナム調達",
+    "サプライチェーン"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://vnjpindex.com/ja",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://vnjpindex.github.io/",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}
