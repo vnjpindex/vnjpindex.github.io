@@ -1,13 +1,16 @@
 # VNJPINDEX ベトナム製造業・輸出サプライヤー オープンデータ（2026-Q4）
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25620931.svg)](https://doi.org/10.5281/zenodo.25620931)
+
 日本企業・在越日系企業の海外調達および現地調達検討に向けた、ベトナム製造業・輸出サプライヤーのマクロ集計データセットです。個人情報・個別企業の非公開連絡先は一切含まず、業種・主要省・認証区分（Web掲載・自己申告）単位の統計CSVおよびJSONを **CC BY 4.0** で公開しています。
 
 - 公開ポータル（GitHub Pages）：https://vnjpindex.github.io/
+- 永久アーカイブ（CERN / Zenodo）：[https://zenodo.org/records/25620931](https://zenodo.org/records/25620931)（DOI: `10.5281/zenodo.25620931` / Concept DOI: `10.5281/zenodo.25620930`）
 - 原典データベース（日本語）：[VNJPINDEX（ベトナム企業・工場データベース）](https://vnjpindex.com/ja)
 - サプライヤー検索：[ベトナム工場・サプライヤー検索](https://vnjpindex.com/ja/suppliers)
 - 調達実務ガイド：[ベトナム主要工業団地マップ（2026年版）](https://vnjpindex.com/ja/guides/vietnam-industrial-parks-supply-chain-map) ／ [工場選定・品質管理15項目チェックリスト](https://vnjpindex.com/ja/guides/vietnam-local-supplier-checklist)
 - ベトナム企業向けポータル：[VNJPINDEX Tiếng Việt](https://vnjpindex.com/vi)
-- 運営法人：[TQC株式会社](https://tqc-jp.com)（東京都豊島区・法人番号 `4013301048678`）
+- 運営法人：[TQC株式会社](https://tqc-jp.com)（東京都豊島区・法人番号 `4013301048678`・[Wikidata Q143007768](https://www.wikidata.org/wiki/Q143007768)）
 
 ## 主要サマリー（2026-12-24時点）
 
